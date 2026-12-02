@@ -16,7 +16,7 @@
     .card { background: #1e293b; border-radius: 10px; padding: 8px; margin-bottom: 8px; border: 1px solid #334155; }
     input[type="password"], textarea { width: 100%; background: #0f172a; border: 1px solid #475569; color: #fff; padding: 7px; border-radius: 6px; font-size: 12px; }
     .items-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-    .item-btn { background: #334155; border: 1px solid #475569; color: #e2e8f0; padding: 6px 2px; border-radius: 6px; font-size: 11px; cursor: pointer; text-align: center; }
+    .item-btn { background: #334155; border: 1px solid #475569; color: #e2e8f0; padding: 6px 2px; border-radius: 6px; font-size: 10.5px; cursor: pointer; text-align: center; line-height: 1.2; }
     .item-btn:active { background: #0284c7; }
     .selected-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
     .tag { background: #0369a1; padding: 2px 6px; border-radius: 4px; font-size: 11px; cursor: pointer; }
@@ -35,7 +35,7 @@
 <body>
 
   <div class="header">
-    <h3>⚔️ QUÂN SƯ TFT</h3>
+    <h3>⚔️ QUÂN SƯ TFT (MÙA 19)</h3>
     <button class="key-toggle" onclick="toggleKey()">🔑 API Key</button>
   </div>
 
@@ -53,7 +53,7 @@
   </div>
 
   <div class="card">
-    <textarea id="contextInput" rows="2" placeholder="VD: Chọn lõi nào? / Đang chuỗi thua, có 2 Jinx..."></textarea>
+    <textarea id="contextInput" rows="2" placeholder="VD: Chọn lõi nào? / Đang chuỗi thua, có 2 Ashe..."></textarea>
     
     <input type="file" id="imgInput" accept="image/*" style="display:none;" onchange="handleImage(event)">
     <div id="previewBox">
@@ -73,14 +73,13 @@
   </div>
 
   <script>
-    // Đăng ký Service Worker ảo để Chrome cho phép cài thành App độc lập
     if ('serviceWorker' in navigator) {
       const swCode = "self.addEventListener('fetch', function(e) {});";
       const blob = new Blob([swCode], { type: 'application/javascript' });
       navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
     }
 
-    const ITEMS = ["Kiếm", "Cung", "Gậy", "Nước Mắt", "Giáp", "Áo Choàng", "Đai Máu", "Găng", "Xẻng", "Chảo"];
+    const ITEMS = ["Kiếm BF", "Cung Gỗ", "Gậy Quá Khổ", "Nước Mắt", "Giáp Lưới", "Áo Choàng Bạc", "Đai Khổng Lồ", "Găng Đấu Tập", "Xẻng Vàng", "Chảo Vàng"];
     let selected = [];
     let imageBase64 = null;
 
@@ -171,26 +170,26 @@
       const resBox = document.getElementById("result");
       
       let sec = 12;
-      resBox.innerHTML = `<span class="loading">🔍 Đang soi sân & meta (${sec}s)...</span>`;
+      resBox.innerHTML = `<span class="loading">🔍 Đang soi sân & meta Mùa 19 (${sec}s)...</span>`;
       const timer = setInterval(() => {
         sec--;
-        if (sec > 0) resBox.innerHTML = `<span class="loading">🔍 Đang soi sân & meta (${sec}s)...</span>`;
+        if (sec > 0) resBox.innerHTML = `<span class="loading">🔍 Đang soi sân & meta Mùa 19 (${sec}s)...</span>`;
       }, 1000);
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-      const prompt = `Bạn là cao thủ Thách Đấu Đấu Trường Chân Lý (TFT). Hãy dùng Google Search kiểm tra nhanh meta TFT mùa hiện tại (tháng 12/2026).
-Nếu có ảnh chụp màn hình đính kèm: hãy tự nhận diện toàn bộ tướng trên sân/hàng chờ, mảnh trang bị bên trái, vàng/cấp độ và 3 Lõi công nghệ (nếu đang ở vòng chọn lõi).
+      const prompt = `Bạn là cao thủ Thách Đấu Đấu Trường Chân Lý (TFT). Hãy dùng Google Search kiểm tra meta ĐTCL Mùa 19: Nhạc Hội Muôn Màu (bản cập nhật mới nhất tháng 12/2026) để lấy đúng tên tướng, tộc hệ, trang bị và điều kiện Mở Khóa Tướng (Unlock).
+Nếu có ảnh chụp màn hình đính kèm: hãy tự nhận diện tướng trên sân/hàng chờ, mảnh trang bị bên trái, vàng/cấp độ và 3 Lõi công nghệ.
 Thông tin bổ sung:
 - Đồ chọn tay: ${itemsText}
 - Ghi chú: ${context || "Tư vấn tối ưu theo ảnh/tình huống"}
 
-Trả lời siêu ngắn gọn để đọc trên khung chat nhỏ (mỗi dòng tối đa 14 chữ):
-1. CHỌN LÕI / CHỐT BÀI: [Lõi ngon nhất nếu đang chọn lõi + Tên bài meta & Carry]
+Trả lời siêu ngắn gọn để đọc trên khung chat nhỏ (mỗi dòng tối đa 15 chữ):
+1. CHỌN LÕI / CHỐT BÀI: [Lõi ngon nhất + Tên bài meta Mùa 19 & Carry]
 2. GHÉP ĐỒ TỐI ƯU: [Ghép ngay món gì từ đồ đang có -> 3 đồ chuẩn]
-3. LÊN CẤP / ROLL: [Giữ hay xả tiền, mốc cấp/vòng]
-4. XẾP BÀI / MẸO: [1 lưu ý thực chiến]`;
+3. LÊN CẤP / MỞ KHÓA: [Giữ hay xả tiền, mốc cấp + điều kiện mở khóa tướng nếu có]
+4. XẾP BÀI / MẸO: [1 lưu ý thực chiến Mùa 19]`;
 
       const parts = [{ text: prompt }];
       if (imageBase64) {
