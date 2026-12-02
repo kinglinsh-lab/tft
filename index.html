@@ -2,8 +2,11 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
   <title>Quân Sư TFT</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/8002/8002111.png">
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #0f172a; color: #f8fafc; margin: 0; padding: 8px; font-size: 13px; }
@@ -40,7 +43,6 @@
     <input type="password" id="apiKey" placeholder="Dán Gemini API Key..." onchange="saveKey()">
   </div>
 
-  <!-- Chọn nhanh đồ nếu không chụp ảnh -->
   <div class="card">
     <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:11px; color:#94a3b8;">
       <span>Chọn nhanh mảnh đồ (hoặc gửi ảnh bên dưới):</span>
@@ -50,7 +52,6 @@
     <div class="selected-bar" id="selectedItems"></div>
   </div>
 
-  <!-- Nhập ảnh màn hình / giọng nói / text -->
   <div class="card">
     <textarea id="contextInput" rows="2" placeholder="VD: Chọn lõi nào? / Đang chuỗi thua, có 2 Jinx..."></textarea>
     
@@ -67,12 +68,18 @@
     </div>
   </div>
 
-  <!-- Kết quả siêu gọn cho khung chat nhỏ -->
   <div class="card">
     <div id="result">Chụp màn hình sân đấu/lõi rồi bấm <b>📸 Ảnh sân</b> -> <b>⚡ CHỐT BÀI</b>!</div>
   </div>
 
   <script>
+    // Đăng ký Service Worker ảo để Chrome cho phép cài thành App độc lập
+    if ('serviceWorker' in navigator) {
+      const swCode = "self.addEventListener('fetch', function(e) {});";
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+    }
+
     const ITEMS = ["Kiếm", "Cung", "Gậy", "Nước Mắt", "Giáp", "Áo Choàng", "Đai Máu", "Găng", "Xẻng", "Chảo"];
     let selected = [];
     let imageBase64 = null;
@@ -111,7 +118,6 @@
     function removeItem(idx) { selected.splice(idx, 1); renderSelected(); }
     function clearItems() { selected = []; renderSelected(); }
 
-    // Nén ảnh màn hình xuống kích thước nhẹ để gửi API mất dưới 1 giây
     function handleImage(e) {
       const file = e.target.files[0];
       if (!file) return;
